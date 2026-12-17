@@ -29,7 +29,7 @@ jobs:
           python3 - <<'PY'
           import json, os, re
 
-          # まとめた PR では fetch-metadata が前後の版を空で返すので、Dependabot の commit の「Updates `名前` from 前 to 後」から読む（PR の本文は上流のリリースノートを引用していて、同じ形の行が混ざりうる）
+          # まとめた PR では fetch-metadata が前後の版を空で返すので、Dependabot の commit の「Updates `名前` from 前 to 後」から読む
           bumps = {}
           for name, prev, new in re.findall(r"^Updates `([^`]+)` from (\S+) to (\S+?)\.?$", open("commits.txt").read(), re.M):
               bumps.setdefault(name, []).append((prev, new))
